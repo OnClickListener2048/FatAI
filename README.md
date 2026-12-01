@@ -187,3 +187,7 @@ Open `iosApp/` in Xcode to run the iOS app.
 | Persistence | SQLDelight 2.1.0 |
 | Files and images | FileKit 0.12.0, Coil 3.3.0 |
 | Markdown | multiplatform-markdown-renderer-m3 0.37.0 |
+
+## License
+
+MIT — see [LICENSE](LICENSE).
