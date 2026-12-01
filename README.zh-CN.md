@@ -187,3 +187,7 @@ iOS 请使用 Xcode 打开 `iosApp/` 后运行。
 | 持久化 | SQLDelight 2.1.0 |
 | 文件与图片 | FileKit 0.12.0、Coil 3.3.0 |
 | Markdown | multiplatform-markdown-renderer-m3 0.37.0 |
+
+## 许可证
+
+MIT — 见 [LICENSE](LICENSE)。
