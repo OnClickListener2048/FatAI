@@ -24,7 +24,7 @@ FatAI is a work-in-progress AI assistant. The codebase is organized as KMP featu
 - Android
 - Desktop JVM
 - iOS (`iosArm64` and `iosSimulatorArm64`)
-- The FastAPI server lives in `C:\Users\wang2\fat-ai-server` and owns AI backend capabilities.
+- The FastAPI server lives in [FatAI-Server](https://github.com/OnClickListener2048/FatAI-Server) and owns the AI backend capabilities.
 
 The application UI is Compose Multiplatform. SQLDelight drivers and Ktor engines are supplied from platform source sets, while feature APIs and domain code live in `commonMain`.
 
@@ -48,7 +48,7 @@ The application UI is Compose Multiplatform. SQLDelight drivers and Ktor engines
 | `shared` | Temporary Koin composition and platform bootstrap bridge while migrations are completed. | Compatibility layer; do not add new feature logic |
 | `composeApp` | Decompose root navigation, chat/settings UI, resources, platform entry points, and responsive layouts. | Implemented |
 
-The project includes all planned feature modules, but Knowledge, Tools, and Agent currently contain no domain contracts or runtime behaviour. They are intentionally listed as scaffolds rather than claimed as product features.
+The project includes all planned feature modules, but Knowledge and Agent currently contain no domain contracts or runtime behaviour. They are intentionally listed as scaffolds rather than claimed as product features.
 
 ## What works today
 
@@ -158,7 +158,7 @@ SQLDelight stores users, conversations, messages, provider configurations, works
 ./gradlew :composeApp:compileDebugKotlinAndroid
 ./gradlew :composeApp:compileKotlinIosSimulatorArm64
 
-# FastAPI server (C:\Users\wang2\fat-ai-server)
+# FastAPI server (clone https://github.com/OnClickListener2048/FatAI-Server)
 python main.py
 ```
 
@@ -166,7 +166,7 @@ With the FastAPI server running at `http://127.0.0.1:8080`, desktop chat streams
 
 ### Server migration status
 
-The FastAPI service owns model credentials, tool endpoints, authentication, and the server data model. The current Compose client is a staged migration: it still renders and reads its local cache, then mirrors core writes to the server. Full server-authoritative reads, two-way reconciliation, object storage plus asynchronous RAG indexing, and durable multi-step Agent workflows are not implemented yet. See `C:\Users\wang2\fat-ai-server\README.md` for API and deployment configuration.
+The FastAPI service owns model credentials, tool endpoints, authentication, and the server data model. The current Compose client is a staged migration: it still renders and reads its local cache, then mirrors core writes to the server. Full server-authoritative reads, two-way reconciliation, object storage plus asynchronous RAG indexing, and durable multi-step Agent workflows are not implemented yet. See the [FatAI-Server README](https://github.com/OnClickListener2048/FatAI-Server#readme) for API and deployment configuration.
 
 Open `iosApp/` in Xcode to run the iOS app.
 

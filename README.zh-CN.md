@@ -24,7 +24,7 @@ FatAI 是一个仍在持续建设中的 AI Assistant。项目采用 KMP Feature 
 - Android
 - Desktop JVM
 - iOS（`iosArm64`、`iosSimulatorArm64`）
-- FastAPI Server 位于 `C:\Users\wang2\fat-ai-server`，负责 AI 后端能力。
+- FastAPI Server 位于 [FatAI-Server](https://github.com/OnClickListener2048/FatAI-Server)，负责 AI 后端能力。
 
 应用 UI 使用 Compose Multiplatform。SQLDelight Driver 与 Ktor Engine 分别放在平台 Source Set，领域模型与 Feature API 放在 `commonMain`。
 
@@ -48,7 +48,7 @@ FatAI 是一个仍在持续建设中的 AI Assistant。项目采用 KMP Feature 
 | `shared` | 在迁移期间提供 Koin 装配与平台启动兼容层。 | 兼容层；不要加入新的 Feature 逻辑 |
 | `composeApp` | Decompose 根路由、Chat/Settings UI、资源、平台入口与响应式布局。 | 已实现 |
 
-Knowledge、Tools、Agent 模块已经被纳入项目结构，但当前没有领域契约或运行时实现，因此这里只标注为骨架，不将其表述为产品能力。
+Knowledge、Agent 模块已经被纳入项目结构，但当前没有领域契约或运行时实现，因此这里只标注为骨架，不将其表述为产品能力（Tools 已有实现，见上表）。
 
 ## 当前可用能力
 
@@ -158,7 +158,7 @@ SQLDelight 保存用户、会话、消息、Provider 配置、工作区、记忆
 ./gradlew :composeApp:compileDebugKotlinAndroid
 ./gradlew :composeApp:compileKotlinIosSimulatorArm64
 
-# FastAPI Server（C:\Users\wang2\fat-ai-server）
+# FastAPI Server（clone https://github.com/OnClickListener2048/FatAI-Server）
 python main.py
 ```
 
@@ -166,7 +166,7 @@ python main.py
 
 ### 服务端迁移状态
 
-FastAPI 服务负责模型凭据、工具接口、认证和服务端数据模型。当前 Compose 客户端处于分阶段迁移：界面和读取仍以本地缓存为主，核心写入再镜像到服务端。服务端权威读取、双向同步与冲突处理、对象存储加异步 RAG 索引，以及可持久化的多步骤 Agent 工作流尚未实现。API 与部署配置请见 `C:\Users\wang2\fat-ai-server\README.md`。
+FastAPI 服务负责模型凭据、工具接口、认证和服务端数据模型。当前 Compose 客户端处于分阶段迁移：界面和读取仍以本地缓存为主，核心写入再镜像到服务端。服务端权威读取、双向同步与冲突处理、对象存储加异步 RAG 索引，以及可持久化的多步骤 Agent 工作流尚未实现。API 与部署配置请见 [FatAI-Server README](https://github.com/OnClickListener2048/FatAI-Server#readme)。
 
 iOS 请使用 Xcode 打开 `iosApp/` 后运行。
 
